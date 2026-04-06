@@ -21,55 +21,130 @@
     background: #f2f2f7;
     min-height: 100vh;
     display: flex;
+    flex-direction: column;
     align-items: center;
-    justify-content: center;
-    padding: 2rem;
+    justify-content: flex-start;
+    padding: 2.5rem 1rem;
+    gap: 1.5rem;
   }
 
+  h1 {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: #8e8e93;
+  }
+
+  /* ── Cards ── */
   .card {
     background: #fff;
     border-radius: 20px;
-    padding: 2.5rem 2rem;
+    padding: 1.6rem 1.5rem;
     width: 100%;
-    max-width: 480px;
-    box-shadow: 0 2px 24px rgba(0,0,0,.08);
+    max-width: 540px;
+    box-shadow: 0 2px 20px rgba(0,0,0,.07);
   }
-
-  .section-label {
+  .card-title {
     font-size: 11px;
     font-weight: 600;
     letter-spacing: .08em;
     text-transform: uppercase;
     color: #8e8e93;
-    margin-bottom: 1rem;
+    margin-bottom: 1.1rem;
   }
 
+  /* ── Color picker ── */
+  .swatch-row { display: flex; gap: 0.55rem; flex-wrap: wrap; }
+  .swatch {
+    width: 26px; height: 26px; border-radius: 50%; cursor: pointer;
+    border: 2px solid transparent;
+    transition: transform .15s ease;
+    flex-shrink: 0;
+  }
+  .swatch:hover { transform: scale(1.18); }
+  .swatch.active { border-color: #fff; box-shadow: 0 0 0 2px #1c1c1e; }
+
+  /* ── Layout helpers ── */
   .row {
     display: flex;
     align-items: center;
-    gap: 0.75rem;
+    gap: 0.65rem;
     flex-wrap: wrap;
-    margin-bottom: 2rem;
+  }
+  .row + .row { margin-top: 0.75rem; }
+
+  .mock-event {
+    background: #f2f2f7;
+    border-radius: 14px;
+    padding: 1rem 1.1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .mock-event-info { flex: 1; min-width: 0; }
+  .mock-event-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: #1c1c1e;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .mock-event-sub {
+    font-size: 12px;
+    color: #8e8e93;
+    margin-top: 2px;
+  }
+  .mock-event-actions { display: flex; gap: 0.45rem; flex-shrink: 0; }
+
+  .mock-article {
+    background: #f2f2f7;
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  .mock-article-img {
+    width: 100%;
+    height: 120px;
+    background: linear-gradient(135deg, color-mix(in srgb, var(--btn-color) 20%, #f2f2f7), color-mix(in srgb, var(--btn-color) 8%, #fff));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: color-mix(in srgb, var(--btn-color) 50%, #fff);
+    transition: background .3s;
+  }
+  .mock-article-body {
+    padding: .85rem 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+  }
+  .mock-article-text { flex: 1; min-width: 0; }
+  .mock-article-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #1c1c1e;
+  }
+  .mock-article-meta { font-size: 12px; color: #8e8e93; margin-top: 2px; }
+
+  .mock-toolbar {
+    background: #f2f2f7;
+    border-radius: 14px;
+    padding: .75rem 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .mock-toolbar-label {
+    font-size: 14px;
+    font-weight: 500;
+    color: #1c1c1e;
   }
 
-  .divider {
-    height: 1px;
-    background: #e5e5ea;
-    margin: 0.5rem 0 2rem;
-  }
+  /* ── Button CSS (mirrors btn-solid-pill.css) ── */
 
-  /* Color swatches */
-  .swatch-row { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
-  .swatch {
-    width: 28px; height: 28px; border-radius: 50%; cursor: pointer;
-    border: 2px solid transparent; transition: transform .15s ease;
-  }
-  .swatch:hover { transform: scale(1.15); }
-  .swatch.active { border-color: #fff; box-shadow: 0 0 0 2px #333; }
-
-  /* ── paste your real CSS below ── */
-
-  /* Icon + Text → Pill */
   .elementor .btn-solid a.elementor-button,
   .elementor .btn-solid .elementor-button {
     color: #fff !important;
@@ -81,15 +156,13 @@
     line-height: var(--ui-line-height) !important;
     padding: var(--btn-pad-y) var(--btn-pad-x) !important;
     background-image: none !important;
-    background-repeat: unset !important;
-    background-size: unset !important;
-    background-position: unset !important;
     display: inline-flex !important;
     align-items: center !important;
     gap: 0.45em !important;
     transition: background-color .15s ease, color .15s ease !important;
     cursor: pointer !important;
     text-decoration: none !important;
+    white-space: nowrap !important;
   }
   .elementor .btn-solid a.elementor-button:hover,
   .elementor .btn-solid .elementor-button:hover {
@@ -97,7 +170,6 @@
     color: #fff !important;
   }
 
-  /* Icon-only → Kreis (Apple Style) */
   .elementor .btn-solid-icon a.elementor-button,
   .elementor .btn-solid-icon .elementor-button {
     color: var(--btn-color) !important;
@@ -106,9 +178,6 @@
     border-radius: 50% !important;
     box-shadow: none !important;
     background-image: none !important;
-    background-repeat: unset !important;
-    background-size: unset !important;
-    background-position: unset !important;
     width: 2.6em !important;
     height: 2.6em !important;
     padding: 0 !important;
@@ -125,6 +194,7 @@
     backdrop-filter: blur(8px) !important;
     cursor: pointer !important;
     text-decoration: none !important;
+    flex-shrink: 0 !important;
   }
   .elementor .btn-solid-icon a.elementor-button:hover,
   .elementor .btn-solid-icon .elementor-button:hover {
@@ -140,74 +210,136 @@
 </style>
 </head>
 <body>
-<div class="elementor">
-  <div class="card">
+<div class="elementor" style="width:100%;max-width:540px;display:contents">
 
-    <p class="section-label">Color</p>
+  <!-- Color Picker -->
+  <div class="card" style="max-width:540px">
+    <p class="card-title">Farbe</p>
     <div class="swatch-row" id="swatches">
       <div class="swatch active" style="background:#007AFF" data-color="#007AFF" data-hover="#0062CC"></div>
-      <div class="swatch" style="background:#34C759" data-color="#34C759" data-hover="#28A745"></div>
-      <div class="swatch" style="background:#FF3B30" data-color="#FF3B30" data-hover="#CC2F26"></div>
-      <div class="swatch" style="background:#FF9500" data-color="#FF9500" data-hover="#CC7700"></div>
-      <div class="swatch" style="background:#AF52DE" data-color="#AF52DE" data-hover="#8B3DB5"></div>
-      <div class="swatch" style="background:#636366" data-color="#636366" data-hover="#48484A"></div>
+      <div class="swatch" style="background:#34C759" data-color="#34C759" data-hover="#248A3D"></div>
+      <div class="swatch" style="background:#FF3B30" data-color="#FF3B30" data-hover="#C41230"></div>
+      <div class="swatch" style="background:#FF9500" data-color="#FF9500" data-hover="#C47000"></div>
+      <div class="swatch" style="background:#AF52DE" data-color="#AF52DE" data-hover="#8944AB"></div>
+      <div class="swatch" style="background:#FF2D55" data-color="#FF2D55" data-hover="#C01440"></div>
+      <div class="swatch" style="background:#5AC8FA" data-color="#5AC8FA" data-hover="#0A84FF"></div>
+      <div class="swatch" style="background:#636366" data-color="#636366" data-hover="#3A3A3C"></div>
     </div>
-
-    <div class="divider"></div>
-
-    <p class="section-label">Pill — Icon + Text</p>
-    <div class="row">
-      <div class="btn-solid">
-        <a class="elementor-button" href="#">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-          Add to Calendar
-        </a>
-      </div>
-      <div class="btn-solid">
-        <a class="elementor-button" href="#">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
-          Share
-        </a>
-      </div>
-    </div>
-
-    <div class="divider"></div>
-
-    <p class="section-label">Icon-only — Apple Style</p>
-    <div class="row">
-      <!-- Calendar -->
-      <div class="btn-solid-icon">
-        <a class="elementor-button" href="#" title="Add to Calendar">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-        </a>
-      </div>
-      <!-- Share -->
-      <div class="btn-solid-icon">
-        <a class="elementor-button" href="#" title="Share">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
-        </a>
-      </div>
-      <!-- Heart -->
-      <div class="btn-solid-icon">
-        <a class="elementor-button" href="#" title="Like">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-        </a>
-      </div>
-      <!-- Bookmark -->
-      <div class="btn-solid-icon">
-        <a class="elementor-button" href="#" title="Save">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
-        </a>
-      </div>
-      <!-- Location -->
-      <div class="btn-solid-icon">
-        <a class="elementor-button" href="#" title="Location">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-        </a>
-      </div>
-    </div>
-
   </div>
+
+  <!-- Example 1: Event Card -->
+  <div class="card">
+    <p class="card-title">Beispiel — Event-Karte</p>
+    <div class="mock-event">
+      <div class="mock-event-info">
+        <div class="mock-event-title">Design Review</div>
+        <div class="mock-event-sub">Mo, 7. Apr · 14:00 – 15:30</div>
+      </div>
+      <div class="mock-event-actions">
+        <!-- Calendar -->
+        <div class="btn-solid-icon">
+          <a class="elementor-button" href="#" title="Add to Calendar">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          </a>
+        </div>
+        <!-- Share -->
+        <div class="btn-solid-icon">
+          <a class="elementor-button" href="#" title="Teilen">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+          </a>
+        </div>
+        <!-- Location -->
+        <div class="btn-solid-icon">
+          <a class="elementor-button" href="#" title="Ort anzeigen">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Example 2: Article Card -->
+  <div class="card">
+    <p class="card-title">Beispiel — Artikel-Karte</p>
+    <div class="mock-article">
+      <div class="mock-article-img">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity=".5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+      </div>
+      <div class="mock-article-body">
+        <div class="mock-article-text">
+          <div class="mock-article-title">Neue Trends im UX-Design</div>
+          <div class="mock-article-meta">5 Min · UX Weekly</div>
+        </div>
+        <div style="display:flex;gap:.45rem">
+          <div class="btn-solid-icon">
+            <a class="elementor-button" href="#" title="Speichern">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+            </a>
+          </div>
+          <div class="btn-solid-icon">
+            <a class="elementor-button" href="#" title="Teilen">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Example 3: Toolbar -->
+  <div class="card">
+    <p class="card-title">Beispiel — Toolbar</p>
+    <div class="mock-toolbar">
+      <span class="mock-toolbar-label">Veranstaltung teilen</span>
+      <div style="display:flex;gap:.5rem;align-items:center">
+        <div class="btn-solid-icon">
+          <a class="elementor-button" href="#" title="Link kopieren">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          </a>
+        </div>
+        <div class="btn-solid-icon">
+          <a class="elementor-button" href="#" title="QR-Code">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="4" height="4"/></svg>
+          </a>
+        </div>
+        <div class="btn-solid">
+          <a class="elementor-button" href="#">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+            Teilen
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Example 4: CTA Row -->
+  <div class="card">
+    <p class="card-title">Beispiel — CTA-Zeile</p>
+    <div class="row">
+      <div class="btn-solid">
+        <a class="elementor-button" href="#">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          Zum Kalender
+        </a>
+      </div>
+      <div class="btn-solid-icon">
+        <a class="elementor-button" href="#" title="Merken">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+        </a>
+      </div>
+      <div class="btn-solid-icon">
+        <a class="elementor-button" href="#" title="Teilen">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+        </a>
+      </div>
+      <div class="btn-solid-icon">
+        <a class="elementor-button" href="#" title="Mehr">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+
 </div>
 
 <script>
