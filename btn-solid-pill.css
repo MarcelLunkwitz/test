@@ -1,0 +1,80 @@
+/* ===========================
+   SOLID PILL BUTTON
+   Für: AddToCalendar, Share etc.
+   Kontrast zum Chamfer-Button
+   =========================== */
+
+/* Icon + Text → Pill */
+.elementor .btn-solid a.elementor-button,
+.elementor .btn-solid .elementor-button {
+  color: #fff !important;
+  background-color: var(--btn-color) !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  box-shadow: none !important;
+
+  font-size: var(--ui-font-size) !important;
+  line-height: var(--ui-line-height) !important;
+  padding: var(--btn-pad-y) var(--btn-pad-x) !important;
+
+  /* Chamfer-Background-Image komplett neutralisieren */
+  background-image: none !important;
+  background-repeat: unset !important;
+  background-size: unset !important;
+  background-position: unset !important;
+
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 0.45em !important;
+
+  transition: background-color .15s ease, color .15s ease !important;
+}
+
+.elementor .btn-solid a.elementor-button:hover,
+.elementor .btn-solid .elementor-button:hover {
+  background-color: var(--btn-color-hover) !important;
+  color: #fff !important;
+}
+
+/* Icon-only → Kreis */
+.elementor .btn-solid-icon a.elementor-button,
+.elementor .btn-solid-icon .elementor-button {
+  color: #fff !important;
+  background-color: var(--btn-color) !important;
+  border: 0 !important;
+  border-radius: 50% !important;
+  box-shadow: none !important;
+
+  background-image: none !important;
+  background-repeat: unset !important;
+  background-size: unset !important;
+  background-position: unset !important;
+
+  /* Quadratisch damit der Kreis stimmt */
+  width: 2.6em !important;
+  height: 2.6em !important;
+  padding: 0 !important;
+
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  font-size: var(--ui-font-size) !important;
+  line-height: 1 !important;
+
+  transition: background-color .15s ease !important;
+}
+
+.elementor .btn-solid-icon a.elementor-button:hover,
+.elementor .btn-solid-icon .elementor-button:hover {
+  background-color: var(--btn-color-hover) !important;
+}
+
+/* Mobile */
+@media (max-width: 767px) {
+  .elementor .btn-solid-icon a.elementor-button,
+  .elementor .btn-solid-icon .elementor-button {
+    width: 2.4em !important;
+    height: 2.4em !important;
+  }
+}
