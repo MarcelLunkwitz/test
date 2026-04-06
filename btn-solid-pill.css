@@ -86,11 +86,102 @@
     transform .08s ease !important;
 }
 
+/* Elementor inner wrapper centering fix (btn-solid-icon) */
+.elementor .btn-solid-icon .elementor-button-content-wrapper,
+.elementor .btn-solid-icon .elementor-button-icon {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  line-height: 1 !important;
+}
+.elementor .btn-solid-icon svg {
+  display: block !important;
+}
+
 /* Mobile */
 @media (max-width: 767px) {
   .elementor .btn-solid-icon a.elementor-button,
   .elementor .btn-solid-icon .elementor-button {
     width: 2.4em !important;
     height: 2.4em !important;
+  }
+}
+
+/* Icon-only → Kreis (Neutral/Ghost Style) */
+.elementor .btn-ghost-icon a.elementor-button,
+.elementor .btn-ghost-icon .elementor-button {
+  color: #636366 !important;
+  background-color: rgba(0, 0, 0, 0.06) !important;
+  border: 0 !important;
+  border-radius: 50% !important;
+  box-shadow: none !important;
+
+  background-image: none !important;
+  background-repeat: unset !important;
+  background-size: unset !important;
+  background-position: unset !important;
+
+  width: 2.3em !important;
+  height: 2.3em !important;
+  padding: 0 !important;
+
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  font-size: var(--ui-font-size) !important;
+  line-height: 1 !important;
+
+  transition:
+    background-color .2s ease,
+    transform .18s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+  will-change: transform !important;
+  cursor: pointer !important;
+  text-decoration: none !important;
+  flex-shrink: 0 !important;
+}
+
+.elementor .btn-ghost-icon a.elementor-button:hover,
+.elementor .btn-ghost-icon .elementor-button:hover {
+  background-color: rgba(0, 0, 0, 0.10) !important;
+  transform: scale(1.08) !important;
+}
+
+.elementor .btn-ghost-icon a.elementor-button:active,
+.elementor .btn-ghost-icon .elementor-button:active {
+  background-color: rgba(0, 0, 0, 0.14) !important;
+  transform: scale(0.93) !important;
+  transition: background-color .08s ease, transform .08s ease !important;
+}
+
+/* Elementor inner wrapper centering fix (btn-ghost-icon) */
+.elementor .btn-ghost-icon .elementor-button-content-wrapper {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0 !important;
+  line-height: 1 !important;
+}
+.elementor .btn-ghost-icon .elementor-button-icon {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  margin: 0 !important;
+  line-height: 1 !important;
+}
+.elementor .btn-ghost-icon .elementor-button-text {
+  display: none !important;
+}
+.elementor .btn-ghost-icon svg,
+.elementor .btn-ghost-icon i {
+  display: block !important;
+  margin: 0 !important;
+}
+
+@media (max-width: 767px) {
+  .elementor .btn-ghost-icon a.elementor-button,
+  .elementor .btn-ghost-icon .elementor-button {
+    width: 2.1em !important;
+    height: 2.1em !important;
   }
 }
