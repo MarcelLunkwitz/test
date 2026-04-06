@@ -36,11 +36,11 @@
   color: #fff !important;
 }
 
-/* Icon-only → Kreis */
+/* Icon-only → Kreis (Apple Style) */
 .elementor .btn-solid-icon a.elementor-button,
 .elementor .btn-solid-icon .elementor-button {
-  color: #fff !important;
-  background-color: var(--btn-color) !important;
+  color: var(--btn-color) !important;
+  background-color: color-mix(in srgb, var(--btn-color) 12%, transparent) !important;
   border: 0 !important;
   border-radius: 50% !important;
   box-shadow: none !important;
@@ -62,12 +62,28 @@
   font-size: var(--ui-font-size) !important;
   line-height: 1 !important;
 
-  transition: background-color .15s ease !important;
+  /* Apple: spring-like scale + tint fade */
+  transition:
+    background-color .2s ease,
+    transform .18s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+  will-change: transform !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+  backdrop-filter: blur(8px) !important;
 }
 
 .elementor .btn-solid-icon a.elementor-button:hover,
 .elementor .btn-solid-icon .elementor-button:hover {
-  background-color: var(--btn-color-hover) !important;
+  background-color: color-mix(in srgb, var(--btn-color) 20%, transparent) !important;
+  transform: scale(1.08) !important;
+}
+
+.elementor .btn-solid-icon a.elementor-button:active,
+.elementor .btn-solid-icon .elementor-button:active {
+  background-color: color-mix(in srgb, var(--btn-color) 28%, transparent) !important;
+  transform: scale(0.93) !important;
+  transition:
+    background-color .08s ease,
+    transform .08s ease !important;
 }
 
 /* Mobile */
